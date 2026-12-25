@@ -59,7 +59,7 @@ footer { text-align: center; margin: 32px 0 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
 
-/* File pickers and sample links, matching the pill buttons */
+/* File inputs and sample links */
 .drop input { color: var(--muted); }
 .drop input::file-selector-button { background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); border-radius: 99px; padding: 6px 14px; margin: 0 8px 4px 0; font: inherit; font-weight: 700; cursor: pointer; }
 .drop input::file-selector-button:hover { background: var(--yellow); }

@@ -69,9 +69,9 @@ export default function Home() {
           <span className="chip c3"><b>3</b> Find the gap</span>
           <span className="chip c4"><b>4</b> Chase your money</span>
         </div>
-        <p className="eyebrow">for shop owners who count every rupee</p>
+        <p className="eyebrow">settlement checker for small shops</p>
         <h1>You sold it.<br />So <span className="mark">where is it?</span></h1>
-        <p className="lead">Your bank shows less than your sales. Paisa Trace follows each rupee and shows you what to chase.</p>
+        <p className="lead">Compare your orders, settlements and bank statement to see why you received less than you sold.</p>
         <button className="big" onClick={sample}>Try sample data</button>
       </header>
 

@@ -1,6 +1,6 @@
 import Papa from "papaparse";
 
-// All money is held as integer paise, so totals never drift.
+// Amounts are in paise (integers) to avoid rounding errors.
 export type Files = { orders: string; settlements: string; bank: string };
 export type Line = { key: string; label: string; paise: number };
 export type Finding = { kind: string; ref: string; paise: number; detail: string };

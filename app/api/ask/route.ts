@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { reconcile, rupees } from "@/lib/reconcile";
 
 const MAX_BODY = 200_000;
-const LIMIT = 8; // per visitor per minute. Best effort: each serverless instance keeps its own count.
+const LIMIT = 8; // questions per minute per IP, counted separately on each server
 const hits = new Map<string, number[]>();
 
 const SYSTEM = `You help an Indian shop owner understand their payment settlement report.
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   try {
     const body = JSON.parse(raw);
     question = String(body.question ?? "").trim().slice(0, 300);
-    const r = reconcile(body.files); // recomputed here, so the figures come from our code
+    const r = reconcile(body.files); // recalculate on the server
     context = JSON.stringify({
       sales: rupees(r.sales),
       received: rupees(r.received),

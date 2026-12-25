@@ -1,4 +1,4 @@
-// Generates synthetic data with deliberately planted problems. Run: npm run sample
+// Makes fake sample data with some mistakes added for testing. Run: npm run sample
 import { writeFileSync } from "node:fs";
 
 const rs = (p) => (p / 100).toFixed(2);
@@ -15,26 +15,26 @@ const add = (type, id, order, amount, fee, tax, d) =>
   rows.push({ id, type, order, amount, fee, tax, sid: `setl_${d}`, utr: `UTR2612${String(d).padStart(2, "0")}`, d });
 
 for (const [i, o] of orders.entries()) {
-  if (i === 22 || i === 37) continue;        // planted: paid long ago, never settled
+  if (i === 22 || i === 37) continue;        // test case: paid long ago, never settled
   const d = o.d + 2;
   if (d > 16) continue;                      // recent orders, still in the normal cycle
-  const amt = i === 8 ? o.amt - 10000 : o.amt; // planted: settled for Rs 100 less than the order
-  const rate = i === 14 ? 0.03 : 0.02;       // planted: 3% fee instead of 2%
+  const amt = i === 8 ? o.amt - 10000 : o.amt; // test case: settled for Rs 100 less than the order
+  const rate = i === 14 ? 0.03 : 0.02;       // test case: 3% fee instead of 2%
   const base = Math.round(amt * rate);
   const tax = Math.round(base * 0.18);
   add("payment", o.pay, o.id, amt, base + tax, tax, d);
 }
 add("refund", "rfnd_1", orders[5].id, orders[5].amt, 0, 0, 7);
 add("refund", "rfnd_2", orders[19].id, 20000, 0, 0, 10);
-add("adjustment", "disp_1", orders[11].id, orders[11].amt, 0, 0, 12); // planted: chargeback
+add("adjustment", "disp_1", orders[11].id, orders[11].amt, 0, 0, 12); // test case: chargeback
 
 const net = {};
 for (const r of rows) net[r.d] = (net[r.d] || 0) + (r.type === "payment" ? r.amount - r.fee : -r.amount);
 
 const bank = [];
 for (const d of Object.keys(net).map(Number).sort((a, b) => a - b)) {
-  if (d === 9) continue;                     // planted: settlement never reached the bank
-  const short = d === 13 ? 50000 : 0;        // planted: bank credit short by Rs 500
+  if (d === 9) continue;                     // test case: settlement never reached the bank
+  const short = d === 13 ? 50000 : 0;        // test case: bank credit short by Rs 500
   bank.push({ d, narration: "NEFT RAZORPAY SETTLEMENT", utr: `UTR2612${String(d).padStart(2, "0")}`, credit: net[d] - short });
 }
 bank.push({ d: 16, narration: "UPI CASH DEPOSIT", utr: "UTR999", credit: 150000 });

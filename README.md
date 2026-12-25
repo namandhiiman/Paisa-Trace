@@ -1,8 +1,8 @@
 # Paisa Trace
 
-A shop sells ₹1,00,000 and the bank shows less. Paisa Trace explains the difference and lists what to chase.
+I built Paisa Trace to answer a shop owner's question: why did my bank get less than I sold?
 
-Independent demo, not a Razorpay product. The sample data is synthetic, and the CSV format is a simplified one defined here, not an official Razorpay export.
+This is my own demo, not a Razorpay product. I made up the sample data and the CSV format, so real Razorpay exports need changes before they load.
 
 ## What it does
 - Matches orders, settlements and a bank statement
@@ -11,7 +11,7 @@ Independent demo, not a Razorpay product. The sample data is synthetic, and the 
 - Answers questions in English or Hinglish and drafts support tickets with Claude
 
 ## Design choice
-Code does all the arithmetic, in integer paise. The AI only explains figures the server has recomputed, so it is not asked to do any maths.
+TypeScript does the maths. Claude gets the finished figures and explains them.
 
 ## Run it
     npm install
@@ -32,7 +32,7 @@ Code does all the arithmetic, in integer paise. The AI only explains figures the
 ## Limits
 - Assumes a 2% fee and a 3 day settlement cycle (constants in `lib/reconcile.ts`).
 - "Today" is taken as the latest date in the bank statement.
-- The rate limit is per server instance, so set a spend limit on the API key too.
+- Each server counts the rate limit on its own. Set a spend limit on your API key too.
 
 ## Next
-Read real Razorpay exports, support per-method fee rates, and check AI answers against a test set.
+I want to load real Razorpay exports, handle different fees for each payment method and test the AI's answers.
